@@ -205,9 +205,7 @@ iframe{display:block;width:100%;height:30rem;border:0;border-radius:1.2rem;backg
 .contact-end{display:flex;justify-content:space-between;align-items:center;margin-top:3rem}.contact-end .label{font-size:.76rem;font-weight:400;letter-spacing:.07em}.contact-end .btn{min-height:3.4rem;padding:0 1.2rem;font-size:1.02rem}
 
 .foot{padding:4.9rem 0 4.4rem}
-.foot-t{font-size:2.4rem;line-height:2.45rem;font-weight:700;letter-spacing:-.05em;margin-top:1.8rem}
-.foot nav{display:grid;width:11.3rem;margin-top:2rem}.foot nav a{display:flex;justify-content:space-between;align-items:center;height:2.77rem;font-size:1.24rem;color:var(--mute)}
-.foot-n{font-size:2.95rem;line-height:3.4rem;font-weight:700;letter-spacing:-.055em;margin-top:3.9rem}.foot-n span{background:linear-gradient(90deg,#d6d8de,#777a85);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-n{font-size:2.95rem;line-height:3.4rem;font-weight:700;letter-spacing:-.055em;}.foot-n span{background:linear-gradient(90deg,#d6d8de,#777a85);-webkit-background-clip:text;background-clip:text;color:transparent}
 .foot-b{display:flex;align-items:center;justify-content:space-between;margin-top:3.6rem}.foot-b img{width:6.4rem;height:auto}.foot-b small{font-size:.66rem;font-weight:400;letter-spacing:.08em;color:var(--dim)}
 
 dialog{width:min(100rem,100% - 2.4rem);height:min(69.8rem,100dvh - 5rem);max-width:none;max-height:none;margin:auto;translate:0 -.4rem;border:1px solid var(--line2);border-radius:2.2rem;background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg2) 90%,var(--bg)));color:var(--ink);overflow:hidden}
@@ -253,7 +251,7 @@ dialog::backdrop{background:#04060ad1;backdrop-filter:blur(3px)}
 @media(hover:hover){
   .btn:hover,.round:hover,.cat:hover,.row-link:hover,.pick button:hover,.sleeves-pick button:hover,.fx:hover{border-color:color-mix(in srgb,var(--ink) 60%,transparent)}
   .cat:hover,.row-link:hover,.btn:hover{transform:translateY(-2px)}.btn.solid:hover,.btn.ice:hover{filter:brightness(1.06)}
-  .pic:hover>img,.thumbs button:hover img,.view-grid button:hover img{transform:scale(1.04)}.foot nav a:hover{color:var(--ink)}
+  .pic:hover>img,.thumbs button:hover img,.view-grid button:hover img{transform:scale(1.04)}
 }
 @media(max-width:899px){
   .head nav{display:none;position:absolute;inset:calc(100% + .9rem) 0 auto;padding:1.1rem;background:color-mix(in srgb,var(--bg) 96%,transparent);border:1px solid var(--line2);border-radius:2rem;box-shadow:0 2rem 4rem #0006}.head nav.open{display:grid;gap:.3rem}
@@ -286,7 +284,7 @@ dialog::backdrop{background:#04060ad1;backdrop-filter:blur(3px)}
   .why{padding-top:13rem}.why h2{font-size:4.4rem;line-height:6rem}.why .lead{font-size:1.5rem;line-height:2.6rem;max-width:72rem;margin-inline:auto}.rail{gap:1.6rem;margin-top:4.4rem;padding-inline:0}.rail article{width:38rem;height:40rem}.why-pic{height:14.2rem}.rail h3{font-size:1.9rem;line-height:2.8rem}.rail article>p{font-size:1.32rem;line-height:2.4rem;height:9.6rem}.rail footer{font-size:1.15rem;margin-top:2.6rem}
   .reviews{margin-top:11rem;width:min(98rem,100% - 4rem)}.collage{height:auto;aspect-ratio:419/280;margin-top:2rem;border-radius:.8rem}.mark{width:12rem}
   .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:0 4rem;margin-top:8rem;padding:4rem}.contact h2{font-size:4rem;line-height:5.4rem;margin-top:2rem}.contact .lead{font-size:1.4rem;line-height:2.5rem}.links{margin-top:3rem;gap:1.2rem}.row-link{height:8rem;padding:0 2.4rem 0 1.8rem;gap:1.6rem}.row-link b{font-size:1.4rem}.ic{width:4.8rem;height:4.8rem}.place{margin-top:0;padding:2.4rem}.contact-end{grid-column:1/-1}.contact-end .label{font-size:.95rem}
-  .foot{padding:11rem 0 5rem}.foot-t{font-size:4.4rem;line-height:4.6rem}.foot nav{width:20rem}.foot nav a{height:3.6rem;font-size:1.3rem}.foot-n{font-size:min(14.2rem,(100vw - 4rem)/8.8);line-height:1.1;margin-top:5rem}.foot-b small{font-size:.85rem}.foot-b img{width:10rem}
+  .foot{padding:11rem 0 5rem}.foot-n{font-size:min(14.2rem,(100vw - 4rem)/8.8);line-height:1.1}.foot-b small{font-size:.85rem}.foot-b img{width:10rem}
   dialog{height:min(82rem,100dvh - 5rem)}.view-grid{grid-template-columns:repeat(4,1fr);gap:1.4rem}.view-top h2{font-size:2.4rem;line-height:3.4rem}
 }
 @media(min-width:900px) and (max-width:1199px){.hero-card{padding-inline:4.4rem}h1{font-size:7.4rem;line-height:6.8rem}.disc-box{width:34rem;height:34rem;right:4.4rem}}

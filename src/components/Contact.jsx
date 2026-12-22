@@ -47,9 +47,6 @@ export default function Contact({ open }) {
       </section>
 
       <footer className="wrap foot">
-        <p className="label">KOSHOP FACTORY / Custom T-Shirt</p>
-        <p className="foot-t">From design <br />to identity.</p>
-        <nav aria-label="เมนูท้ายหน้า">{[['portfolio', 'ผลงาน'], ['production', 'การผลิต'], ['contact', 'ติดต่อเรา'], ['top', 'กลับขึ้นด้านบน']].map(([id, t]) => <a key={id} href={`#${id}`}>{t}<Icon n={id === 'top' ? 'up' : 'arrow'} s={1.2} /></a>)}</nav>
         <p className="foot-n">KOSHOP<span>FACTORY.</span></p>
         <div className="foot-b"><img src="images/logo-script.png" alt="" width="366" height="126" loading="lazy" /><small>© KOSHOP FACTORY / Portfolio</small><small>Thailand</small></div>
       </footer>
