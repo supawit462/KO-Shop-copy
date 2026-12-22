@@ -98,7 +98,7 @@ h1 span{display:block;background:linear-gradient(#e6e7ec,#8a8d98);-webkit-backgr
 .row>div{display:flex;width:max-content;margin-left:calc(var(--p)*-2);padding-top:.6rem;animation:feed 10.6s linear infinite}
 @keyframes feed{to{transform:translateX(calc(var(--p)*2))}}
 .tee{width:var(--w);margin-right:calc(var(--p) - var(--w));flex:none;overflow:visible}
-.tee path,.pack path{fill:#191b22;stroke:#4b4f5b;stroke-width:1}.tee .seam{fill:none;stroke:#30333d}.tee image,.fold image{mix-blend-mode:lighten}
+.tee path,.pack path{fill:#191b22;stroke:#4b4f5b;stroke-width:1}.tee .seam,.pack .seam{fill:none;stroke:#30333d}.tee image,.fly image{mix-blend-mode:lighten}
 .scan{position:absolute;left:50%;top:-1.1rem;bottom:-.7rem;width:7.7rem;transform:translateX(-50%);border-inline:1px solid #ffffff33;background:linear-gradient(90deg,#ffffff08,#7aa6d61f 50%,#ffffff08)}
 .scan::before,.scan::after{content:"";position:absolute;inset-inline:.1rem;height:1.1rem;border-radius:.3rem;background:linear-gradient(#4a4e5a,#9da1ac 45%,#565a66)}.scan::before{top:0}.scan::after{bottom:0}
 .scan i{position:absolute;left:50%;top:1.8rem;bottom:1.3rem;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 1.4rem .5rem #8cb8e84d}
@@ -109,13 +109,17 @@ h1 span{display:block;background:linear-gradient(#e6e7ec,#8a8d98);-webkit-backgr
 .pack svg{position:absolute;inset:0;width:100%;height:100%}
 .pack p{position:absolute;inset:auto 0 .7rem;display:flex;font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:#a3a6b1}.pack p span{position:absolute;bottom:0;transform:translateX(-50%);left:23%}.pack p span+span{left:70.5%}
 .pack .box{fill:#14161d;stroke:#4a4e5b}.pack .front{fill:#16181fe0}.shade{fill:#0007}.hint{fill:none!important;stroke:#4c505d!important;stroke-dasharray:4 3}
-.lid{transform-origin:311px 86px;transition:transform .9s}.fly{transition:transform 1.1s cubic-bezier(.5,0,.3,1),opacity .3s .7s}.fold{transform:translate(52px,50px) scale(.67);transition:clip-path .8s,transform .8s;clip-path:inset(0 0 0 0)}
-.sleeves{transition:opacity .3s,transform .6s;transform-origin:74px 0}
-.s1 .sleeves,.s2 .sleeves,.s3 .sleeves,.s4 .sleeves,.s5 .sleeves{transform:scaleX(.5);opacity:0}
-.s2 .fold,.s3 .fold,.s4 .fold,.s5 .fold{clip-path:inset(0 0 48% 0)}
-.s3 .fly{transform:translate(168px,28px) rotate(12deg) scale(.95);opacity:0}.s4 .fly,.s5 .fly{opacity:0;transform:translate(168px,28px)}
-.s4 .lid,.s5 .lid{transform:translate(-22px,24px) scaleY(-.62) skewX(-24deg)}
-.s0 .fly{transition:opacity .5s}
+/* Folding seen from the front of the table: a fold is a scale from 1 to -1 about its crease. Faces swap when the piece is edge-on. */
+.pack svg:not(.at1) .fly *{transition:none}.pack svg:not(.at1) .fly{animation:shirt-in .5s}
+.turn{transform-origin:74px 0;transition:transform .7s ease-in-out}.at1 .turn{transform:scaleX(-1)}.at5 .turn{transform:none}
+.flat,.back,.done,.low-face,.lid-in,.lid-out{transition:opacity 0s .35s}.back,.done,.low-face,.lid-out,.at1 .flat,.at5 .back,.at7 .lid-in{opacity:0}.at1 .back,.at4 .low-face,.at5 .done,.at7 .lid-out{opacity:1}.at5 .back{opacity:0}
+.side{transform-origin:40px 0;transition:transform .7s ease-in-out}.side path{transition:fill .7s}.at2 .one,.at3 .two{transform:scaleX(-1)}.pack .at2 .one path,.pack .at3 .two path{fill:#262a35}
+.low{transform-origin:0 70px;transition:transform .8s ease-in-out}.at4 .low{transform:scaleY(-1)}.low-face{transition-delay:.4s}.pack .low-face path{fill:#1f232d}
+.fly{transform-origin:101.6px 73.5px}.at6 .fly{animation:into-box 1.6s ease-in-out both}.at7 .fly{opacity:0;transition:opacity .12s .42s}
+.shade{transform-origin:101px 160px;transition:opacity .5s,transform .8s}.at4 .shade{transform:translateY(-46px) scaleX(.72)}.at6 .shade{opacity:0}
+.lid{transition:transform .8s ease-in-out}.at7 .lid{transform:skewX(50deg) scaleY(-1.208)}.lid-in,.lid-out{transition-delay:.4s}
+@keyframes shirt-in{from{opacity:0}}
+@keyframes into-box{0%{transform:translate(0,0) matrix(1,0,0,1,0,0)}25%{transform:translate(40px,-34px) matrix(1,.03,0,1,0,0)}58%{transform:translate(186px,-30px) matrix(1.15,.16,-.2,.95,0,0)}100%{transform:translate(188px,42px) matrix(1.38,.37,-.62,.71,0,0)}}
 
 .sec-top{padding-top:6.4rem;height:23.95rem}
 .big{font-size:2.8rem;line-height:3rem;letter-spacing:-.055em;margin:1.4rem 0 .9rem}

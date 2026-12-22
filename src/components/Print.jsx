@@ -14,8 +14,14 @@ const Row = ({ printed }) => (
   </div></div>
 );
 
-// [chip text, how long it stays]
-const STAGES = [['Print complete', 1500], ['Folding', 1700], ['Folding', 1400], ['Packing', 1500], ['Sealing', 1300], ['Ready to ship', 2000]];
+// One half of the shirt outside the fold line x=40, split at the second fold line y=70. The other half is its mirror.
+const SIDE = 'M40 4L36 5C18 10 8 28 0 47L30 62L34 50C34 57 33.5 64 33.3 70H40';
+const SIDE_LOW = 'M40 70H33.3C32.8 95 32 115 32 132Q32 136 37 136H40';
+const MIRROR = 'translate(148) scale(-1 1)';
+const Art = ({ clip }) => <image href={img('print-fold')} x="40" y="25" width="68" height="100" clipPath={clip} />;
+
+// [chip text, how long it stays]. Step n adds the classes at1..atn, and each class plays one move in styles.css.
+const STAGES = [['Print complete', 1500], ['Folding', 900], ['Folding', 750], ['Folding', 850], ['Folding', 950], ['Folding', 1200], ['Packing', 1800], ['Sealing', 1300], ['Ready to ship', 2000]];
 
 export default function Print({ paused }) {
   const [n, setN] = useState(0);
@@ -39,16 +45,34 @@ export default function Print({ paused }) {
       <div>
         <div className="card-top"><div><p className="label dot">Final process</p><h2 className="en">Fold. Pack. Ready.</h2></div><span className="chip dot">{STAGES[n][0]}</span></div>
         <div className="pack" role="img" aria-label="ภาพเคลื่อนไหว พับเสื้อแล้วบรรจุลงกล่อง KOSHOP">
-          <svg viewBox="0 0 405 208" className={`s${n}`}>
+          <svg viewBox="0 0 405 208" className={STAGES.slice(1, n + 1).map((_, k) => `at${k + 1}`).join(' ')}>
+            <clipPath id="fold-top"><path d="M0 0H148V70H0Z" /></clipPath><clipPath id="fold-low"><path d="M0 70H148V140H0Z" /></clipPath>
             <ellipse className="shade" cx="101" cy="160" rx="46" ry="6" />
             <path className="hint" d="M155 105H200M195 100L201 105L195 110" />
             <path className="box" d="M261 76L361 97V127L261 106Z" /><path className="box" d="M216 122L261 76L361 97L320 150Z" />
-            <g className="lid"><path className="box" d="M236 19L338 47L361 97L261 76Z" /><image href="images/logo-round.png" x="-25" y="-25" width="50" height="50" transform="matrix(.98 .24 .16 .52 300 60)" /></g>
-            <g className="fly"><g className="fold">
-              <g className="sleeves"><path d={TEE} /></g>
-              <path d="M36 5C42 3 48 2 54 0C58 28 90 28 94 0C100 2 106 3 112 5C114 40 116 90 116 132Q116 136 111 136H37Q32 136 32 132C32 90 34 40 36 5Z" />
-              <image href={img('print-fold')} x="42" y="25" width="68" height="100" />
+            <g transform="matrix(1 .21 -.48 -1.07 261 76)"><g className="lid">
+              <path className="box" d="M0 0H100V50H0Z" />
+              <image className="lid-in" href="images/logo-round.png" x="26" y="-39" width="48" height="28" preserveAspectRatio="none" transform="scale(1 -1)" />
+              <image className="lid-out" href="images/logo-round.png" x="27" y="10" width="46" height="30" preserveAspectRatio="none" />
             </g></g>
+            <g className="fly"><g transform="translate(52 50) scale(.67)"><g className="turn">
+              <g className="flat"><path d={TEE} /><path className="seam" d="M51 2C56 33 92 33 97 2M36 6C30 22 34 36 34 50M112 6C118 22 114 36 114 50M34 129H114" /><Art /></g>
+              <g className="back">
+                <path d="M40 4C45 3 49 1 54 0Q74 9 94 0C99 1 103 3 108 4V70H40Z" />
+                <g className="side one"><path d={SIDE} /></g>
+                <g transform={MIRROR}><g className="side two"><path d={SIDE} /></g></g>
+                <g className="low">
+                  <path d="M40 70H108V136H40Z" />
+                  <g className="side one"><path d={SIDE_LOW} /></g>
+                  <g transform={MIRROR}><g className="side two"><path d={SIDE_LOW} /></g></g>
+                  <g className="low-face"><path d="M40 70H108V136H40Z" /><Art clip="url(#fold-low)" /></g>
+                </g>
+              </g>
+              <g className="done">
+                <path d="M40 4C45 3 49 1 54 0Q74 9 94 0C99 1 103 3 108 4V70H40Z" />
+                <path d="M40 4C45 3 49 1 54 0C58 28 90 28 94 0C99 1 103 3 108 4V70H40Z" /><path className="seam" d="M51 1C56 33 92 33 97 1M40 73H108" /><Art clip="url(#fold-top)" />
+              </g>
+            </g></g></g>
             <path className="box front" d="M216 122L320 150V175L216 150Z" /><path className="box front" d="M320 150L361 97V127L320 175Z" />
             <image href="images/logo-round.png" x="-8" y="-8" width="16" height="16" transform="matrix(.97 .25 0 1 267 149)" />
           </svg>
