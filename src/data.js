@@ -1,4 +1,6 @@
 // All content was read from a screen recording of the KOSHOP FACTORY site (Dec 2026). Edit here only.
+import { photoSrc } from './supabase.js';
+
 export const CONTACT = {
   phone: '096-928-9795',
   line: '0969289795',
@@ -23,7 +25,7 @@ export const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${LL}`;
 export const DIR_URL = `https://www.google.com/maps/dir/?api=1&destination=${LL}`;
 export const STREET_URL = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${LL}`;
 
-export const img = n => `images/${n}.webp`;
+export const img = n => (n.startsWith('http') ? n : `images/${n}.webp`);
 export const pad = (n, l = 2) => String(n).padStart(l, '0');
 export const NAV = [['top', 'Home'], ['portfolio', 'Portfolio'], ['about', 'About'], ['production', 'Production'], ['contact', 'Contact']];
 
@@ -52,6 +54,12 @@ export const CATEGORIES = [
   { t: 'ผลงานหลังสกรีน', en: 'Finished Print', n: 151, previews: 12, strip: few(7, 'ab', 'ผลงานหลังสกรีน') },
   { t: 'เสื้อ Sweater ระบบ DFT', en: 'Sweater / DFT', n: 18, previews: 16, strip: few(8, 'abc', 'เสื้อ Sweater') },
 ].map(c => ({ pics: c.strip, ...c }));
+
+// Photos from the admin page replace the samples above. The shop's own totals stay until there are more photos than that.
+export const withPhotos = rows => (!rows.length ? CATEGORIES : CATEGORIES.map((c, k) => {
+  const pics = rows.filter(r => r.cat === k + 1).map(r => pic(photoSrc(r.path), r.title || c.t));
+  return { ...c, pics, strip: pics.slice(0, 6), n: Math.max(c.n, pics.length) };
+}));
 
 export const COTTON = [
   { ...pic('c-1', 'คอตตอนธรรมดา (100%)'), en: 'Cotton / Regular', d: 'เสื้อยืดคอกลมทรงมาตรฐาน' },

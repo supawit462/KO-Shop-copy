@@ -23,3 +23,12 @@ npm run build    # ได้โฟลเดอร์ dist พร้อมอั�
 ## ต้องยืนยันก่อนเผยแพร่
 
 ลิงก์ Facebook (ตอนนี้เป็นหน้าค้นหา), LINE ID, สิทธิ์ใช้ภาพ และข้อความการ์ด "03 / Quality check" ที่เห็นในคลิปไม่ครบ
+
+## หน้าแอดมิน (`/admin.html`)
+
+เพิ่ม ลบ ซ่อน เปลี่ยนชื่อ และเรียงรูปผลงาน 8 หมวด (หมวด 1 ใช้ร่วมกับ Artwork) เก็บใน Supabase ถ้าเชื่อมต่อไม่ได้ หน้าเว็บจะแสดงรูปใน `src/data.js` แทน
+
+1. Supabase > SQL Editor: วางเนื้อหา `supabase/setup.sql` แล้วกด Run ครั้งเดียว
+2. Authentication > Users > Add user: สร้างบัญชีแอดมิน
+3. SQL Editor: `insert into public.admins select id from auth.users where email = 'อีเมลแอดมิน';`
+4. ใส่ Publishable key ใน `src/supabase.js` (ห้ามใส่ secret / service_role)
