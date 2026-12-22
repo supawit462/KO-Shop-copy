@@ -55,16 +55,26 @@ function Photos() {
   // Every change reloads the list, so the screen always shows what is really saved.
   const run = async (label, job) => {
     setBusy(label); setErr('');
-    try { await job(); } catch (e) { setErr(`ทำรายการไม่สำเร็จ: ${e.message}`); }
+    try { await job(); } catch (e) { setErr(e.code === 'PGRST116' ? 'รูปนี้ถูกลบไปแล้วโดยแอดมินคนอื่น' : `ทำรายการไม่สำเร็จ: ${e.message}`); }
     try { await load(); } catch (e) { setErr(`โหลดรายการไม่ได้: ${e.message}`); }
     setBusy('');
   };
   useEffect(() => { run('กำลังโหลด…', async () => {}); }, []);
+  // Other admins may be editing too: refresh on return to this tab and once a minute.
+  useEffect(() => {
+    if (busy) return;
+    const sync = () => { if (!document.hidden) load().catch(console.error); };
+    const t = setInterval(sync, 60000);
+    addEventListener('focus', sync);
+    return () => { clearInterval(t); removeEventListener('focus', sync); };
+  }, [busy]);
 
   const list = (rows || []).filter(r => r.cat === cat);
-  const top = () => Math.min(1, ...list.map(r => r.pos)) - 1;
+  // The random part keeps two admins who add photos at the same moment from getting the same position.
+  const top = () => Math.min(1, ...list.map(r => r.pos)) - 1 - Math.random();
   const save = (r, change) => run('กำลังบันทึก…', async () => ok(await sb.from('photos').update(change).eq('id', r.id).select().single()));
-  const swap = (a, b) => run('กำลังบันทึก…', async () => ok(await sb.from('photos').upsert([{ ...a, pos: b.pos }, { ...b, pos: a.pos }])));
+  // Moves one photo between two others and writes only that photo's position, so nobody else's edit is overwritten.
+  const between = (a, b) => (a && b ? (a.pos + b.pos) / 2 : a ? a.pos + 1 : top());
 
   const upload = e => {
     const picked = [...e.target.files];
@@ -118,8 +128,8 @@ function Photos() {
                 onBlur={e => { const title = e.target.value.trim(); if (title !== r.title) save(r, { title }); }} />
               <div className="acts">
                 <button disabled={!!busy || !k} onClick={() => save(r, { pos: top() })}>บนสุด</button>
-                <button disabled={!!busy || !k} onClick={() => swap(r, list[k - 1])} aria-label="เลื่อนขึ้น">↑</button>
-                <button disabled={!!busy || k === list.length - 1} onClick={() => swap(r, list[k + 1])} aria-label="เลื่อนลง">↓</button>
+                <button disabled={!!busy || !k} onClick={() => save(r, { pos: between(list[k - 2], list[k - 1]) })} aria-label="เลื่อนขึ้น">↑</button>
+                <button disabled={!!busy || k === list.length - 1} onClick={() => save(r, { pos: between(list[k + 1], list[k + 2]) })} aria-label="เลื่อนลง">↓</button>
                 <button disabled={!!busy} onClick={() => save(r, { hidden: !r.hidden })}>{r.hidden ? 'แสดง' : 'ซ่อน'}</button>
                 <button disabled={!!busy} className="del" onClick={() => remove(r)}>ลบ</button>
               </div>
