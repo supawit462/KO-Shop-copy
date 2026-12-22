@@ -12,7 +12,7 @@ export default function Hero({ paused, setPaused }) {
     <section data-nav="top">
       <div className="wrap hero-top"><span className="dot">KOSHOP FACTORY</span><span>Custom T-Shirt / Portfolio</span></div>
       <div className="wrap hero-card">
-        <div className="hero-bg"><img src={img('hero-bg')} alt="" /><b>ออกแบบ</b><b>ก โทร</b><b><Icon n="phone" s={2} /> 09</b></div>
+        <div className="hero-bg"><img src={img('hero-bg')} alt="" /></div>
         <div className="hero-copy">
           <p className="hero-kind">เสื้อสั่งผลิต / Custom T-Shirt</p>
           <h1>KOSHOP <span>FACTORY.</span></h1>
